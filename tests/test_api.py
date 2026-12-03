@@ -1,6 +1,5 @@
 import pytest
 from fastapi.testclient import TestClient
-
 from app import app, items
 
 
@@ -44,6 +43,18 @@ def test_get_missing_item(client: TestClient) -> None:
     response = client.get("/items/999")
     assert response.status_code == 404
     assert response.json()["detail"] == "Item not found"
+ 
+    
+# def test_delete_item(client: TestClient):
+#     created = client.post("/items", json={"name": "Carrot", "price": 12.5})
+#     item_id = created.json()["id"]
+#     response = client.delete(f"/items/{item_id}")
+#     assert response.status_code == 200
+#     assert response.json() == {"message": "item deleted"}
+#     missing = client.get(f"/items/{item_id}")
+#     assert missing.status_code == 404
+    
+    
 
 
 @pytest.mark.parametrize(

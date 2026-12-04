@@ -43,12 +43,12 @@ def get_item(item_id: int) -> dict:
     return item
 
 
-# @app.delete("/items/{items.id}")
-# def delete_item(item_id: int):
-#     if item_id not in items:
-#         raise HTTPException(
-#             status_code=404,
-#             detail="item not found"
-#         )
-#     del items[item_id]
-#     return {"message": "item deleted"}
+@app.delete("/items/{items.id}")
+def delete_item(item_id: int):
+    if item_id not in items:
+        raise HTTPException(
+            status_code=404,
+            detail="item not found"
+        )
+    del items[item_id]
+    return {"message": "item deleted"}
